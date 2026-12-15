@@ -1,4 +1,5 @@
 import { Code, CheckCircle, FolderKanban, Flame } from "lucide-react";
+import CodingActivity from "../components/CodingActivity";
 
 const stats = [
   {
@@ -66,6 +67,11 @@ function Dashboard() {
             </div>
           );
         })}
+      </div>
+      
+      {/* Coding Activity Chart */}
+      <div className="mt-8">
+        <CodingActivity />
       </div>
     </div>
   );
