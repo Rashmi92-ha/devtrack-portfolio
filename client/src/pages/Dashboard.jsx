@@ -1,40 +1,26 @@
-import { Code, CheckCircle, FolderKanban, Flame } from "lucide-react";
+import { DASHBOARD_STATS } from "../constants/dashboard.constants";
 import CodingActivity from "../components/CodingActivity";
 import ProblemDistribution from "../components/ProblemDistribution";
 import RecentActivity from "../components/RecentActivity";
-
-const stats = [
-  {
-    title: "Problems Solved",
-    value: "120",
-    icon: Code,
-    color: "text-blue-600",
-    bg: "bg-blue-100",
-  },
-  {
-    title: "Easy Problems",
-    value: "65",
-    icon: CheckCircle,
-    color: "text-green-600",
-    bg: "bg-green-100",
-  },
-  {
-    title: "Projects",
-    value: "8",
-    icon: FolderKanban,
-    color: "text-purple-600",
-    bg: "bg-purple-100",
-  },
-  {
-    title: "Current Streak",
-    value: "7 Days",
-    icon: Flame,
-    color: "text-orange-600",
-    bg: "bg-orange-100",
-  },
-];
+import useProblems from "../hooks/useProblems";
+import { getDashboardStats } from "../utils/dashboard.utils";
 
 function Dashboard() {
+  const { problems, loading, error } = useProblems();
+  const statsValues = getDashboardStats(problems);
+  const stats = DASHBOARD_STATS.map((stat) => ({
+    ...stat,
+    value: statsValues[stat.key],
+  }));
+
+  if (loading) {
+    return <p className="text-slate-500">Loading dashboard...</p>;
+  }
+
+  if (error) {
+    return <p className="text-red-500">{error}</p>;
+  }
+
   return (
     <div>
       <div className="mb-8">
@@ -74,12 +60,12 @@ function Dashboard() {
       {/* Charts Section */}
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
         <CodingActivity />
-        <ProblemDistribution />
+        <ProblemDistribution problems={problems} />
       </div>
 
       {/* Recent Activity Section */}
       <div className="mt-8">
-        <RecentActivity />
+        <RecentActivity problems={problems} />
       </div>
     </div>
   );

@@ -1,41 +1,6 @@
 import { CheckCircle, Clock } from "lucide-react";
-
-const recentProblems = [
-  {
-    id: 1,
-    title: "Two Sum",
-    topic: "Arrays",
-    difficulty: "Easy",
-    date: "Today",
-  },
-  {
-    id: 2,
-    title: "Reverse Linked List",
-    topic: "Linked List",
-    difficulty: "Medium",
-    date: "Yesterday",
-  },
-  {
-    id: 3,
-    title: "Binary Search",
-    topic: "Searching",
-    difficulty: "Easy",
-    date: "2 days ago",
-  },
-  {
-    id: 4,
-    title: "Longest Substring Without Repeating Characters",
-    topic: "Strings",
-    difficulty: "Medium",
-    date: "3 days ago",
-  },
-];
-
-const difficultyStyles = {
-  Easy: "bg-green-100 text-green-700",
-  Medium: "bg-amber-100 text-amber-700",
-  Hard: "bg-red-100 text-red-700",
-};
+import { RECENT_ACTIVITY_DATA } from "../data/dashboard.mock";
+import { DIFFICULTY_STYLES } from "../constants/problem.constants";
 
 function RecentActivity() {
   return (
@@ -50,7 +15,7 @@ function RecentActivity() {
       </div>
 
       <div className="space-y-4">
-        {recentProblems.map((problem) => (
+        {RECENT_ACTIVITY_DATA.map((problem) => (
           <div
             key={problem.id}
             className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4 last:border-0 last:pb-0"
@@ -68,7 +33,7 @@ function RecentActivity() {
             <div className="flex flex-col items-end gap-2 shrink-0">
               <span
                 className={`text-xs px-3 py-1 rounded-full font-medium ${
-                  difficultyStyles[problem.difficulty]
+                  DIFFICULTY_STYLES[problem.difficulty]
                 }`}
               >
                 {problem.difficulty}
