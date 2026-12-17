@@ -15,4 +15,7 @@ router.get("/:id", problemController.getProblemById);
 // update a coding problem by ID
 router.put("/:id", problemController.updateProblem);
 
+// Delete a coding problem by ID
+router.delete("/:id", problemController.deleteProblem);
+
 module.exports = router;
