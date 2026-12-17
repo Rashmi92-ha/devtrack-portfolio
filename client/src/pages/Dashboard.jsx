@@ -59,7 +59,7 @@ function Dashboard() {
 
       {/* Charts Section */}
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <CodingActivity />
+        <CodingActivity problems={problems} />
         <ProblemDistribution problems={problems} />
       </div>
 

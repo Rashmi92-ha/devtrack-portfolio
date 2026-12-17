@@ -7,9 +7,11 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { CODING_ACTIVITY_DATA } from "../data/dashboard.mock";
+import { getCodingActivityData } from "../utils/dashboard.utils";
 
-function CodingActivity() {
+function CodingActivity({ problems = [] }) {
+  const activityData = getCodingActivityData(problems);
+
   return (
     <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
       <div className="mb-6">
@@ -20,7 +22,7 @@ function CodingActivity() {
       </div>
 
       <ResponsiveContainer width="100%" height={260}>
-        <AreaChart data={CODING_ACTIVITY_DATA}>
+        <AreaChart data={activityData}>
           <defs>
             <linearGradient id="activityColor" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3} />
