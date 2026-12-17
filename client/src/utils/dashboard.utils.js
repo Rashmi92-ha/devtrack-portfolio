@@ -7,11 +7,13 @@ export const getDashboardStats = (problems = []) => {
     (problem) => problem.difficulty === "Easy",
   );
 
+  const currentStreak = getCurrentStreak(problems);
+
   return {
     solved: solvedProblems.length,
     easy: easyProblems.length,
     projects: 8,
-    streak: "7 Days",
+    streak: `${currentStreak} ${currentStreak === 1 ? "Day" : "Days"}`,
   };
 };
 
@@ -92,4 +94,60 @@ export const getCodingActivityData = (problems = []) => {
   });
 
   return activity;
+};
+
+// Get the current consecutive coding streak
+export const getCurrentStreak = (problems = []) => {
+  const solvedDates = [
+    ...new Set(
+      problems
+        .filter((problem) => problem.status === "Solved" && problem.solvedAt)
+        .map((problem) => {
+          const date = new Date(problem.solvedAt);
+
+          if (Number.isNaN(date.getTime())) {
+            return null;
+          }
+
+          return new Date(
+            date.getFullYear(),
+            date.getMonth(),
+            date.getDate(),
+          ).getTime();
+        })
+        .filter((date) => date !== null),
+    ),
+  ].sort((a, b) => b - a);
+
+  if (solvedDates.length === 0) {
+    return 0;
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+
+  const latestSolvedDate = solvedDates[0];
+
+  // Streak is inactive if the last solved day was before yesterday
+  if (latestSolvedDate < yesterday.getTime()) {
+    return 0;
+  }
+
+  let streak = 1;
+
+  for (let i = 1; i < solvedDates.length; i++) {
+    const difference =
+      (solvedDates[i - 1] - solvedDates[i]) / (1000 * 60 * 60 * 24);
+
+    if (difference === 1) {
+      streak++;
+    } else {
+      break;
+    }
+  }
+
+  return streak;
 };
