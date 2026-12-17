@@ -1,4 +1,4 @@
-export const getDashboardStats = (problems = []) => {
+export const getDashboardStats = (problems = [], projects = []) => {
   const solvedProblems = problems.filter(
     (problem) => problem.status === "Solved",
   );
@@ -12,7 +12,7 @@ export const getDashboardStats = (problems = []) => {
   return {
     solved: solvedProblems.length,
     easy: easyProblems.length,
-    projects: 8,
+    projects: projects.length,
     streak: `${currentStreak} ${currentStreak === 1 ? "Day" : "Days"}`,
   };
 };

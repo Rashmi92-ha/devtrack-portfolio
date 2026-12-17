@@ -4,21 +4,29 @@ import ProblemDistribution from "../components/ProblemDistribution";
 import RecentActivity from "../components/RecentActivity";
 import useProblems from "../hooks/useProblems";
 import { getDashboardStats } from "../utils/dashboard.utils";
+import useProjects from "../hooks/useProjects";
 
 function Dashboard() {
   const { problems, loading, error } = useProblems();
-  const statsValues = getDashboardStats(problems);
+  
+  const {
+    projects,
+    loading: projectsLoading,
+    error: projectsError,
+  } = useProjects();
+  const statsValues = getDashboardStats(problems, projects);
+
   const stats = DASHBOARD_STATS.map((stat) => ({
     ...stat,
     value: statsValues[stat.key],
   }));
 
-  if (loading) {
+  if (loading || projectsLoading) {
     return <p className="text-slate-500">Loading dashboard...</p>;
   }
 
-  if (error) {
-    return <p className="text-red-500">{error}</p>;
+  if (error || projectsError) {
+    return <p className="text-red-500">{error || projectsError}</p>;
   }
 
   return (
