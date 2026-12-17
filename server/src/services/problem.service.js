@@ -10,7 +10,12 @@ const getAllProblems = async () => {
   return await Problem.find();
 };
 
+const getProblemById = async (id) => {
+  return await Problem.findById(id);
+};
+
 module.exports = {
   createProblem,
   getAllProblems,
+  getProblemById,
 };

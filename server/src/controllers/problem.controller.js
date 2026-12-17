@@ -30,7 +30,29 @@ const getAllProblems = async (req, res, next) => {
   }
 };
 
+const getProblemById = async (req, res, next) => {
+  try {
+    const problem = await problemService.getProblemById(req.params.id);
+
+    if (!problem) {
+      return res.status(404).json({
+        success: false,
+        message: "Problem not found",
+      });
+    }
+
+    return sendSuccessResponse(res, {
+      statusCode: 200,
+      message: "Problem fetched successfully",
+      data: problem,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   createProblem,
   getAllProblems,
+  getProblemById,
 };
