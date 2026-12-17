@@ -14,8 +14,16 @@ const getProblemById = async (id) => {
   return await Problem.findById(id);
 };
 
+const updateProblem = async (id, updateData) => {
+  return await Problem.findByIdAndUpdate(id, updateData, {
+    new: true,
+    runValidators: true,
+  });
+};
+
 module.exports = {
   createProblem,
   getAllProblems,
   getProblemById,
+  updateProblem,
 };
