@@ -1,7 +1,8 @@
-const problemRoutes = require("./routes/problem.routes");
-
 const express = require("express");
 const cors = require("cors");
+
+const problemRoutes = require("./routes/problem.routes");
+const errorHandler = require("./middleware/error.middleware");
 
 const app = express();
 
@@ -9,15 +10,18 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Problem routes
+// Routes
 app.use("/api/problems", problemRoutes);
 
-// Health check API
+// Health check
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
     message: "DevTrack API is running successfully!",
   });
 });
+
+// Global error handler (must be after routes)
+app.use(errorHandler);
 
 module.exports = app;
