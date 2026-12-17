@@ -1,5 +1,6 @@
 const problemService = require("../services/problem.service");
 const { sendSuccessResponse } = require("../utils/response.util");
+const { allowedProblemFields } = require("../utils/problem.util");
 
 const createProblem = async (req, res, next) => {
   try {
@@ -51,8 +52,48 @@ const getProblemById = async (req, res, next) => {
   }
 };
 
+const updateProblem = async (req, res, next) => {
+  try {
+    const updateData = {};
+
+    Object.keys(req.body).forEach((field) => {
+      if (allowedProblemFields.includes(field)) {
+        updateData[field] = req.body[field];
+      }
+    });
+
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "No valid fields provided for update",
+      });
+    }
+    
+    const updatedProblem = await problemService.updateProblem(
+      req.params.id,
+      updateData,
+    );
+
+    if (!updatedProblem) {
+      return res.status(404).json({
+        success: false,
+        message: "Problem not found",
+      });
+    }
+
+    return sendSuccessResponse(res, {
+      statusCode: 200,
+      message: "Problem updated successfully",
+      data: updatedProblem,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   createProblem,
   getAllProblems,
   getProblemById,
+  updateProblem,
 };

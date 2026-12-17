@@ -12,4 +12,7 @@ router.get("/", problemController.getAllProblems);
 // Get a coding problem by ID
 router.get("/:id", problemController.getProblemById);
 
+// update a coding problem by ID
+router.put("/:id", problemController.updateProblem);
+
 module.exports = router;
