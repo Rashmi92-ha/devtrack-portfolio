@@ -6,6 +6,11 @@ const createProblem = async (problemData) => {
   return await problem.save();
 };
 
+const getAllProblems = async () => {
+  return await Problem.find();
+};
+
 module.exports = {
   createProblem,
+  getAllProblems,
 };
