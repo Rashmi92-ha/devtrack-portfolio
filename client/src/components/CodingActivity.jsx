@@ -7,16 +7,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-
-const activityData = [
-  { day: "Mon", problems: 3 },
-  { day: "Tue", problems: 5 },
-  { day: "Wed", problems: 2 },
-  { day: "Thu", problems: 7 },
-  { day: "Fri", problems: 4 },
-  { day: "Sat", problems: 8 },
-  { day: "Sun", problems: 6 },
-];
+import { CODING_ACTIVITY_DATA } from "../data/dashboard.mock";
 
 function CodingActivity() {
   return (
@@ -29,7 +20,7 @@ function CodingActivity() {
       </div>
 
       <ResponsiveContainer width="100%" height={260}>
-        <AreaChart data={activityData}>
+        <AreaChart data={CODING_ACTIVITY_DATA}>
           <defs>
             <linearGradient id="activityColor" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3} />
