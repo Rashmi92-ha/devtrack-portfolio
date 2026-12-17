@@ -21,9 +21,14 @@ const updateProblem = async (id, updateData) => {
   });
 };
 
+const deleteProblem = async (id) => {
+  return await Problem.findByIdAndDelete(id);
+};
+
 module.exports = {
   createProblem,
   getAllProblems,
   getProblemById,
   updateProblem,
+  deleteProblem,
 };

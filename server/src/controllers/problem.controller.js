@@ -68,7 +68,7 @@ const updateProblem = async (req, res, next) => {
         message: "No valid fields provided for update",
       });
     }
-    
+
     const updatedProblem = await problemService.updateProblem(
       req.params.id,
       updateData,
@@ -91,9 +91,31 @@ const updateProblem = async (req, res, next) => {
   }
 };
 
+const deleteProblem = async (req, res, next) => {
+  try {
+    const deletedProblem = await problemService.deleteProblem(req.params.id);
+
+    if (!deletedProblem) {
+      return res.status(404).json({
+        success: false,
+        message: "Problem not found",
+      });
+    }
+
+    return sendSuccessResponse(res, {
+      statusCode: 200,
+      message: "Problem deleted successfully",
+      data: deletedProblem,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   createProblem,
   getAllProblems,
   getProblemById,
   updateProblem,
+  deleteProblem,
 };
