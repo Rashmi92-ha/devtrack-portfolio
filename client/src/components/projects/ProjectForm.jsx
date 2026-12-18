@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getGitHubRepositories } from "../../services/github.service";
 
 const initialFormData = {
   name: "",
@@ -18,6 +19,31 @@ function ProjectForm({
   isEditing = false,
 }) {
   const [formData, setFormData] = useState(initialFormData);
+  const [repositories, setRepositories] = useState([]);
+  const [githubLoading, setGithubLoading] = useState(false);
+  const [githubError, setGithubError] = useState("");
+
+  useEffect(() => {
+    const username = localStorage.getItem("githubUsername")?.trim();
+
+    if (!username) return;
+
+    const fetchRepositories = async () => {
+      setGithubLoading(true);
+      setGithubError("");
+
+      try {
+        const data = await getGitHubRepositories(username);
+        setRepositories(data);
+      } catch (error) {
+        setGithubError("Unable to load GitHub repositories.");
+      } finally {
+        setGithubLoading(false);
+      }
+    };
+
+    fetchRepositories();
+  }, []);
 
   useEffect(() => {
     if (initialData) {
@@ -153,18 +179,49 @@ function ProjectForm({
         </select>
       </div>
 
-      {/* GitHub URL */}
+      {/* GitHub Repository */}
       <div>
         <label className="mb-1 block text-sm font-medium text-slate-700">
-          GitHub URL
+          Select GitHub Repository
         </label>
+
+        <select
+          value={formData.githubUrl}
+          onChange={(event) =>
+            setFormData((previousData) => ({
+              ...previousData,
+              githubUrl: event.target.value,
+            }))
+          }
+          className="w-full rounded-lg border border-slate-300 p-3"
+        >
+          <option value="">Select a repository</option>
+
+          {repositories.map((repo) => (
+            <option key={repo.id} value={repo.html_url}>
+              {repo.name}
+            </option>
+          ))}
+        </select>
+
+        {githubLoading && (
+          <p className="mt-1 text-xs text-slate-500">Loading repositories...</p>
+        )}
+
+        {githubError && (
+          <p className="mt-1 text-xs text-red-600">{githubError}</p>
+        )}
+
+        <p className="mt-2 text-xs text-slate-500">
+          Or enter a GitHub URL manually:
+        </p>
 
         <input
           type="url"
           name="githubUrl"
           value={formData.githubUrl}
           onChange={handleChange}
-          className="w-full rounded-lg border border-slate-300 p-3"
+          className="mt-2 w-full rounded-lg border border-slate-300 p-3"
           placeholder="https://github.com/username/project"
         />
       </div>

@@ -5,6 +5,8 @@ import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
 import CodingTracker from "./pages/CodingTracker";
 import Portfolio from "./pages/Portfolio";
+import Settings from "./pages/Settings";
+import GitHub from "./pages/GitHub";
 
 function App() {
   return (
@@ -15,6 +17,8 @@ function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/coding-tracker" element={<CodingTracker />} />
           <Route path="/portfolio" element={<Portfolio />}></Route>
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/github" element={<GitHub />} />
         </Routes>
       </MainLayout>
     </BrowserRouter>
