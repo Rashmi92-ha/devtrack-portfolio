@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getAllProjects } from "../services/project.service";
 
 function useProjects() {
@@ -6,23 +6,31 @@ function useProjects() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        const response = await getAllProjects();
-        setProjects(response.data);
-      } catch (error) {
-        setError("Unable to fetch projects.");
-        console.error("Error fetching projects:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const fetchProjects = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-    fetchProjects();
+      const response = await getAllProjects();
+      setProjects(response.data);
+    } catch (error) {
+      setError("Unable to fetch projects.");
+      console.error("Error fetching projects:", error);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  return { projects, loading, error };
+  useEffect(() => {
+    fetchProjects();
+  }, [fetchProjects]);
+
+  return {
+    projects,
+    loading,
+    error,
+    refetchProjects: fetchProjects,
+  };
 }
 
 export default useProjects;
