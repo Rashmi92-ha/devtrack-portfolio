@@ -53,10 +53,19 @@ function Sidebar() {
 
       {/* Settings */}
       <div className="mt-auto pt-6">
-        <button className="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white transition">
+        <NavLink
+          to="/settings"
+          className={({ isActive }) =>
+            `flex items-center gap-3 px-4 py-3 rounded-lg transition ${
+              isActive
+                ? "bg-blue-600 text-white"
+                : "text-slate-400 hover:text-white"
+            }`
+          }
+        >
           <Settings size={20} />
-          Settings
-        </button>
+          <span>Settings</span>
+        </NavLink>
       </div>
     </aside>
   );
