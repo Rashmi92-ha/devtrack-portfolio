@@ -4,6 +4,7 @@ import MainLayout from "./layouts/MainLayout";
 import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
 import CodingTracker from "./pages/CodingTracker";
+import Portfolio from "./pages/Portfolio";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/coding-tracker" element={<CodingTracker />} />
+          <Route path="/portfolio" element={<Portfolio />}></Route>
         </Routes>
       </MainLayout>
     </BrowserRouter>

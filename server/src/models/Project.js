@@ -44,7 +44,17 @@ const projectSchema = new mongoose.Schema(
 
     imageUrl: {
       type: String,
-      trim: true,
+      trim: true, 
+    },
+
+    isFeatured: {
+      type: Boolean,
+      default: false,
+    },
+
+    showInPortfolio: {
+      type: Boolean,
+      default: false,
     },
   },
   {

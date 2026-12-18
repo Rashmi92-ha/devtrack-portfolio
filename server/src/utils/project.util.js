@@ -7,6 +7,8 @@ const allowedProjectFields = [
   "githubUrl",
   "liveUrl",
   "imageUrl",
+  "isFeatured",
+  "showInPortfolio",
 ];
 
 module.exports = {
