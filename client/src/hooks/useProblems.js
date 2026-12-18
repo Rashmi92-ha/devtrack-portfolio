@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getAllProblems } from "../services/problem.service";
 
 function useProblems() {
@@ -6,23 +6,31 @@ function useProblems() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const fetchProblems = async () => {
-      try {
-        const response = await getAllProblems();
-        setProblems(response.data);
-      } catch (error) {
-        setError("Unable to fetch coding problems.");
-        console.error("Error fetching problems:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const fetchProblems = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-    fetchProblems();
+      const response = await getAllProblems();
+      setProblems(response.data);
+    } catch (error) {
+      setError("Unable to fetch coding problems.");
+      console.error("Error fetching problems:", error);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  return { problems, loading, error };
+  useEffect(() => {
+    fetchProblems();
+  }, [fetchProblems]);
+
+  return {
+    problems,
+    loading,
+    error,
+    refetchProblems: fetchProblems,
+  };
 }
 
 export default useProblems;
