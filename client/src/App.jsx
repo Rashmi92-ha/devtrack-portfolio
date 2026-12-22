@@ -1,6 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
 import MainLayout from "./layouts/MainLayout";
+import ProtectedRoute from "./routes/ProtectedRoute";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+
 import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
 import CodingTracker from "./pages/CodingTracker";
@@ -11,16 +14,23 @@ import GitHub from "./pages/GitHub";
 function App() {
   return (
     <BrowserRouter>
-      <MainLayout>
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/coding-tracker" element={<CodingTracker />} />
-          <Route path="/portfolio" element={<Portfolio />}></Route>
-          <Route path="/settings" element={<Settings />} />
-          <Route path="/github" element={<GitHub />} />
-        </Routes>
-      </MainLayout>
+      <Routes>
+        {/* Public routes */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        {/* Protected routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/coding-tracker" element={<CodingTracker />} />
+            <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="/github" element={<GitHub />} />
+          </Route>
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }
