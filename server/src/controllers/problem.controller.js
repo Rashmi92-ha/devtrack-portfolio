@@ -4,7 +4,10 @@ const { allowedProblemFields } = require("../utils/problem.util");
 
 const createProblem = async (req, res, next) => {
   try {
-    const savedProblem = await problemService.createProblem(req.body);
+    const savedProblem = await problemService.createProblem(
+      req.body,
+      req.user.id,
+    );
 
     return sendSuccessResponse(res, {
       statusCode: 201,
@@ -18,7 +21,7 @@ const createProblem = async (req, res, next) => {
 
 const getAllProblems = async (req, res, next) => {
   try {
-    const problems = await problemService.getAllProblems();
+    const problems = await problemService.getAllProblems(req.user.id);
 
     return sendSuccessResponse(res, {
       statusCode: 200,
@@ -33,7 +36,10 @@ const getAllProblems = async (req, res, next) => {
 
 const getProblemById = async (req, res, next) => {
   try {
-    const problem = await problemService.getProblemById(req.params.id);
+    const problem = await problemService.getProblemById(
+      req.params.id,
+      req.user.id,
+    );
 
     if (!problem) {
       return res.status(404).json({
@@ -72,6 +78,7 @@ const updateProblem = async (req, res, next) => {
     const updatedProblem = await problemService.updateProblem(
       req.params.id,
       updateData,
+      req.user.id,
     );
 
     if (!updatedProblem) {
@@ -93,7 +100,10 @@ const updateProblem = async (req, res, next) => {
 
 const deleteProblem = async (req, res, next) => {
   try {
-    const deletedProblem = await problemService.deleteProblem(req.params.id);
+    const deletedProblem = await problemService.deleteProblem(
+      req.params.id,
+      req.user.id,
+    );
 
     if (!deletedProblem) {
       return res.status(404).json({
