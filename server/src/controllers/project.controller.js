@@ -5,7 +5,10 @@ const { allowedProjectFields } = require("../utils/project.util");
 // Create a project
 const createProject = async (req, res, next) => {
   try {
-    const savedProject = await projectService.createProject(req.body);
+    const savedProject = await projectService.createProject(
+      req.body,
+      req.user.id,
+    );
 
     return sendSuccessResponse(res, {
       statusCode: 201,
@@ -20,7 +23,7 @@ const createProject = async (req, res, next) => {
 // Get all projects
 const getAllProjects = async (req, res, next) => {
   try {
-    const projects = await projectService.getAllProjects();
+    const projects = await projectService.getAllProjects(req.user.id);
 
     return sendSuccessResponse(res, {
       statusCode: 200,
@@ -36,7 +39,10 @@ const getAllProjects = async (req, res, next) => {
 // Get a project by ID
 const getProjectById = async (req, res, next) => {
   try {
-    const project = await projectService.getProjectById(req.params.id);
+    const project = await projectService.getProjectById(
+      req.params.id,
+      req.user.id,
+    );
 
     if (!project) {
       return res.status(404).json({
@@ -76,6 +82,7 @@ const updateProject = async (req, res, next) => {
     const updatedProject = await projectService.updateProject(
       req.params.id,
       updateData,
+      req.user.id,
     );
 
     if (!updatedProject) {
@@ -98,7 +105,10 @@ const updateProject = async (req, res, next) => {
 // Delete a project
 const deleteProject = async (req, res, next) => {
   try {
-    const deletedProject = await projectService.deleteProject(req.params.id);
+    const deletedProject = await projectService.deleteProject(
+      req.params.id,
+      req.user.id,
+    );
 
     if (!deletedProject) {
       return res.status(404).json({

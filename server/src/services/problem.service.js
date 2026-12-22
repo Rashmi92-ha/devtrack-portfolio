@@ -1,28 +1,37 @@
 const Problem = require("../models/Problem");
 
-const createProblem = async (problemData) => {
-  const problem = new Problem(problemData);
+const createProblem = async (problemData, userId) => {
+  const problem = new Problem({
+    ...problemData,
+    user: userId,
+  });
 
   return await problem.save();
 };
 
-const getAllProblems = async () => {
-  return await Problem.find();
+const getAllProblems = async (userId) => {
+  return await Problem.find({ user: userId });
 };
 
-const getProblemById = async (id) => {
-  return await Problem.findById(id);
+const getProblemById = async (id, userId) => {
+  return await Problem.findOne({
+    _id: id,
+    user: userId,
+  });
 };
 
-const updateProblem = async (id, updateData) => {
-  return await Problem.findByIdAndUpdate(id, updateData, {
+const updateProblem = async (id, updateData, userId) => {
+  return await Problem.findOneAndUpdate({ _id: id, user: userId }, updateData, {
     new: true,
     runValidators: true,
   });
 };
 
-const deleteProblem = async (id) => {
-  return await Problem.findByIdAndDelete(id);
+const deleteProblem = async (id, userId) => {
+  return await Problem.findOneAndDelete({
+    _id: id,
+    user: userId,
+  });
 };
 
 module.exports = {

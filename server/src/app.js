@@ -4,6 +4,7 @@ const cors = require("cors");
 const problemRoutes = require("./routes/problem.routes");
 const projectRoutes = require("./routes/project.routes");
 const errorHandler = require("./middleware/error.middleware");
+const authRoutes = require("./routes/auth.routes");
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.use(express.json());
 // Routes
 app.use("/api/problems", problemRoutes);
 app.use("/api/projects", projectRoutes);
+app.use("/api/auth", authRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {

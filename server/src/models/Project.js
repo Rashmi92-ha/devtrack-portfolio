@@ -2,6 +2,13 @@ const mongoose = require("mongoose");
 
 const projectSchema = new mongoose.Schema(
   {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      index: true,
+    },
+
     name: {
       type: String,
       required: true,
@@ -44,7 +51,7 @@ const projectSchema = new mongoose.Schema(
 
     imageUrl: {
       type: String,
-      trim: true, 
+      trim: true,
     },
 
     isFeatured: {
