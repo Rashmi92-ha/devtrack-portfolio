@@ -24,6 +24,27 @@ const userSchema = new mongoose.Schema(
       minlength: [8, "Password must contain at least 8 characters"],
       select: false,
     },
+
+    refreshTokens: [
+      {
+        tokenHash: {
+          type: String,
+          required: true,
+        },
+        tokenId: {
+          type: String,
+          required: true,
+        },
+        expiresAt: {
+          type: Date,
+          required: true,
+        },
+        createdAt: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ],
   },
   {
     timestamps: true,

@@ -90,10 +90,57 @@ const login = async (req, res, next) => {
 
     const result = await authService.loginUser(email, password);
 
+    const isProduction = process.env.NODE_ENV === "production";
+
+    res.cookie("refreshToken", result.refreshToken, {
+      httpOnly: true,
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      path: "/api/auth",
+    });
+
+    const { refreshToken, ...responseData } = result;
+
     return sendSuccessResponse(res, {
       statusCode: 200,
       message: "Login successful",
-      data: result,
+      data: responseData,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const refresh = async (req, res, next) => {
+  try {
+    const refreshToken = req.cookies?.refreshToken;
+
+    if (!refreshToken) {
+      return res.status(401).json({
+        success: false,
+        message: "Refresh token is missing",
+      });
+    }
+
+    const result = await authService.refreshAccessToken(refreshToken);
+
+    const isProduction = process.env.NODE_ENV === "production";
+
+    res.cookie("refreshToken", result.refreshToken, {
+      httpOnly: true,
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      path: "/api/auth",
+    });
+
+    return sendSuccessResponse(res, {
+      statusCode: 200,
+      message: "Access token refreshed successfully",
+      data: {
+        accessToken: result.accessToken,
+      },
     });
   } catch (error) {
     next(error);
@@ -103,4 +150,5 @@ const login = async (req, res, next) => {
 module.exports = {
   register,
   login,
+  refresh,
 };

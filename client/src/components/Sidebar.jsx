@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 
-import { useAuth } from "../context/AuthContext";
+import useAuth from "../context/useAuth";
 import Dialog from "../components/common/Dialog";
 
 const menuItems = [

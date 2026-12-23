@@ -9,4 +9,7 @@ router.post("/register", authController.register);
 // User login
 router.post("/login", authController.login);
 
+// Refresh access token
+router.post("/refresh", authController.refresh);
+
 module.exports = router;
