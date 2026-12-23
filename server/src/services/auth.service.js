@@ -198,8 +198,39 @@ const refreshAccessToken = async (refreshToken) => {
   };
 };
 
+const logoutUser = async (refreshToken) => {
+  if (!refreshToken) {
+    return;
+  }
+
+  let decodedToken;
+
+  try {
+    decodedToken = verifyRefreshToken(refreshToken);
+  } catch (error) {
+    // Invalid or expired tokens cannot be used to access a session.
+    return;
+  }
+
+  const { userId, tokenId } = decodedToken;
+
+  if (!userId || !tokenId) {
+    return;
+  }
+
+  await User.updateOne(
+    { _id: userId },
+    {
+      $pull: {
+        refreshTokens: { tokenId },
+      },
+    },
+  );
+};
+
 module.exports = {
   registerUser,
   loginUser,
   refreshAccessToken,
+  logoutUser,
 };
