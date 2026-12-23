@@ -31,10 +31,12 @@ function Sidebar() {
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
+
     setShowLogoutDialog(false);
     setMobileMenuOpen(false);
+
     navigate("/login", { replace: true });
   };
 

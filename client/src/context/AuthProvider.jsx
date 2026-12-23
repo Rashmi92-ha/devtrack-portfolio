@@ -96,10 +96,16 @@ export const AuthProvider = ({ children }) => {
     return await authService.register(userData);
   };
 
-  const logout = () => {
-    setUser(null);
-    setAccessTokenState(null);
-    setApiAccessToken(null);
+  const logout = async () => {
+    try {
+      await authService.logout();
+    } catch (error) {
+      console.error("Logout API failed:", error);
+    } finally {
+      setUser(null);
+      setAccessTokenState(null);
+      setApiAccessToken(null);
+    }
   };
 
   return (

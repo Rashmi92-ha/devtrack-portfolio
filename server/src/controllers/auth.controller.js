@@ -147,8 +147,36 @@ const refresh = async (req, res, next) => {
   }
 };
 
+const logout = async (req, res, next) => {
+  try {
+    const refreshToken = req.cookies?.refreshToken;
+
+    if (refreshToken) {
+      await authService.logoutUser(refreshToken);
+    }
+
+    const isProduction = process.env.NODE_ENV === "production";
+
+    res.clearCookie("refreshToken", {
+      httpOnly: true,
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
+      path: "/api/auth",
+    });
+
+    return sendSuccessResponse(res, {
+      statusCode: 200,
+      message: "Logout successful",
+      data: null,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   register,
   login,
   refresh,
+  logout,
 };

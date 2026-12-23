@@ -14,10 +14,16 @@ const refresh = async () => {
   return await refreshAccessToken();
 };
 
+const logout = async () => {
+  const response = await api.post("/api/auth/logout");
+  return response.data;
+};
+
 const authService = {
   register,
   login,
   refresh,
+  logout,
 };
 
 export default authService;
