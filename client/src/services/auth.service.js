@@ -1,4 +1,4 @@
-import api from "./api";
+import api, { refreshAccessToken } from "./api";
 
 const register = async (userData) => {
   const response = await api.post("/api/auth/register", userData);
@@ -10,9 +10,14 @@ const login = async (credentials) => {
   return response.data;
 };
 
+const refresh = async () => {
+  return await refreshAccessToken();
+};
+
 const authService = {
   register,
   login,
+  refresh,
 };
 
 export default authService;
