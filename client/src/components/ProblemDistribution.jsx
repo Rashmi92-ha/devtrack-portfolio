@@ -9,7 +9,6 @@ import {
 import { getProblemDistribution } from "../utils/dashboard.utils";
 
 function ProblemDistribution({ problems = [] }) {
-  // Calculate the number of problems for each difficulty
   const difficultyData = getProblemDistribution(problems);
 
   const totalProblems = difficultyData.reduce(
@@ -18,15 +17,19 @@ function ProblemDistribution({ problems = [] }) {
   );
 
   return (
-    <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-800">
-        Problem Distribution
-      </h2>
+    <div className="rounded-2xl border border-slate-700/70 bg-[#111827] p-6 shadow-lg shadow-black/10">
+      {/* Chart Header */}
+      <div className="mb-6">
+        <h2 className="text-lg font-semibold text-white">
+          Problem Distribution
+        </h2>
 
-      <p className="text-sm text-slate-500 mt-1 mb-6">
-        Problems by difficulty level
-      </p>
+        <p className="mt-1 text-sm text-slate-400">
+          Problems by difficulty level
+        </p>
+      </div>
 
+      {/* Pie Chart */}
       {totalProblems > 0 ? (
         <ResponsiveContainer width="100%" height={260}>
           <PieChart>
@@ -41,16 +44,35 @@ function ProblemDistribution({ problems = [] }) {
               paddingAngle={4}
             >
               {difficultyData.map((entry) => (
-                <Cell key={entry.name} fill={entry.color} />
+                <Cell
+                  key={entry.name}
+                  fill={entry.color}
+                  stroke="#111827"
+                  strokeWidth={3}
+                />
               ))}
             </Pie>
 
-            <Tooltip />
-            <Legend />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "#0B1020",
+                border: "1px solid #334155",
+                borderRadius: "10px",
+                color: "#F8FAFC",
+              }}
+              itemStyle={{ color: "#F8FAFC" }}
+            />
+
+            <Legend
+              wrapperStyle={{
+                color: "#CBD5E1",
+                fontSize: "13px",
+              }}
+            />
           </PieChart>
         </ResponsiveContainer>
       ) : (
-        <div className="h-[260px] flex items-center justify-center text-slate-400">
+        <div className="flex h-[260px] items-center justify-center text-sm text-slate-400">
           No problems tracked yet.
         </div>
       )}

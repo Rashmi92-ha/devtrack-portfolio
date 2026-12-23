@@ -8,12 +8,12 @@ import useProjects from "../hooks/useProjects";
 
 function Dashboard() {
   const { problems, loading, error } = useProblems();
-  
   const {
     projects,
     loading: projectsLoading,
     error: projectsError,
   } = useProjects();
+
   const statsValues = getDashboardStats(problems, projects);
 
   const stats = DASHBOARD_STATS.map((stat) => ({
@@ -22,41 +22,46 @@ function Dashboard() {
   }));
 
   if (loading || projectsLoading) {
-    return <p className="text-slate-500">Loading dashboard...</p>;
+    return <p className="text-slate-400">Loading dashboard...</p>;
   }
 
   if (error || projectsError) {
-    return <p className="text-red-500">{error || projectsError}</p>;
+    return <p className="text-red-400">{error || projectsError}</p>;
   }
 
   return (
-    <div>
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-800">Dashboard</h1>
-        <p className="text-slate-500 mt-2">
+    <div className="space-y-8">
+      {/* Dashboard Header */}
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight text-white">
+          Dashboard
+        </h1>
+
+        <p className="mt-2 text-slate-400">
           Welcome back! Here's your coding progress.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+      {/* Statistics Cards */}
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => {
           const Icon = stat.icon;
 
           return (
             <div
               key={stat.title}
-              className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex items-center gap-4 min-w-0"
+              className="group flex min-w-0 items-center gap-4 rounded-2xl border border-slate-700/70 bg-[#111827] p-6 shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-fuchsia-500/40 hover:shadow-fuchsia-950/20"
             >
-              <div className={`p-3 rounded-lg ${stat.bg}`}>
+              <div className={`shrink-0 rounded-xl p-3 ${stat.bg}`}>
                 <Icon size={26} className={stat.color} />
               </div>
 
-              <div>
-                <p className="text-sm text-slate-500 whitespace-nowrap">
+              <div className="min-w-0">
+                <p className="whitespace-nowrap text-sm text-slate-400">
                   {stat.title}
                 </p>
 
-                <h2 className="text-2xl font-bold text-slate-800 mt-1">
+                <h2 className="mt-1 text-2xl font-bold text-white">
                   {stat.value}
                 </h2>
               </div>
@@ -66,13 +71,13 @@ function Dashboard() {
       </div>
 
       {/* Charts Section */}
-      <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <CodingActivity problems={problems} />
         <ProblemDistribution problems={problems} />
       </div>
 
-      {/* Recent Activity Section */}
-      <div className="mt-8">
+      {/* Recent Activity */}
+      <div>
         <RecentActivity problems={problems} />
       </div>
     </div>
