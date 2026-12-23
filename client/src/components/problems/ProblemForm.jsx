@@ -10,6 +10,11 @@ const initialFormData = {
   notes: "",
 };
 
+const fieldClass =
+  "w-full rounded-xl border border-slate-700 bg-[#0B1020] p-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20";
+
+const labelClass = "mb-2 block text-sm font-medium text-slate-300";
+
 function ProblemForm({
   initialData = null,
   onSubmit,
@@ -46,17 +51,14 @@ function ProblemForm({
 
   const handleSubmit = (event) => {
     event.preventDefault();
-
     onSubmit(formData);
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
       {/* Problem Title */}
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Problem Title
-        </label>
+        <label className={labelClass}>Problem Title</label>
 
         <input
           type="text"
@@ -64,75 +66,68 @@ function ProblemForm({
           value={formData.title}
           onChange={handleChange}
           required
-          className="w-full rounded-lg border border-slate-300 p-3"
+          className={fieldClass}
           placeholder="Enter problem title"
         />
       </div>
 
-      {/* Platform */}
-      <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Platform
-        </label>
+      {/* Platform and Difficulty */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label className={labelClass}>Platform</label>
 
-        <select
-          name="platform"
-          value={formData.platform}
-          onChange={handleChange}
-          className="w-full rounded-lg border border-slate-300 p-3"
-        >
-          <option value="LeetCode">LeetCode</option>
-          <option value="HackerRank">HackerRank</option>
-          <option value="CodeChef">CodeChef</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
+          <select
+            name="platform"
+            value={formData.platform}
+            onChange={handleChange}
+            className={fieldClass}
+          >
+            <option value="LeetCode">LeetCode</option>
+            <option value="HackerRank">HackerRank</option>
+            <option value="CodeChef">CodeChef</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
 
-      {/* Difficulty */}
-      <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Difficulty
-        </label>
+        <div>
+          <label className={labelClass}>Difficulty</label>
 
-        <select
-          name="difficulty"
-          value={formData.difficulty}
-          onChange={handleChange}
-          className="w-full rounded-lg border border-slate-300 p-3"
-        >
-          <option value="Easy">Easy</option>
-          <option value="Medium">Medium</option>
-          <option value="Hard">Hard</option>
-        </select>
+          <select
+            name="difficulty"
+            value={formData.difficulty}
+            onChange={handleChange}
+            className={fieldClass}
+          >
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
       </div>
 
       {/* Topic */}
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Topic
-        </label>
+        <label className={labelClass}>Topic</label>
 
         <input
           type="text"
           name="topic"
           value={formData.topic}
           onChange={handleChange}
-          className="w-full rounded-lg border border-slate-300 p-3"
+          className={fieldClass}
           placeholder="Arrays, Strings, Trees..."
         />
       </div>
 
       {/* Status */}
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Status
-        </label>
+        <label className={labelClass}>Status</label>
 
         <select
           name="status"
           value={formData.status}
           onChange={handleChange}
-          className="w-full rounded-lg border border-slate-300 p-3"
+          className={fieldClass}
         >
           <option value="To Do">To Do</option>
           <option value="In Progress">In Progress</option>
@@ -142,43 +137,39 @@ function ProblemForm({
 
       {/* Problem URL */}
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Problem URL
-        </label>
+        <label className={labelClass}>Problem URL</label>
 
         <input
           type="url"
           name="problemUrl"
           value={formData.problemUrl}
           onChange={handleChange}
-          className="w-full rounded-lg border border-slate-300 p-3"
+          className={fieldClass}
           placeholder="https://leetcode.com/problems/..."
         />
       </div>
 
       {/* Notes */}
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Notes
-        </label>
+        <label className={labelClass}>Notes</label>
 
         <textarea
           name="notes"
           value={formData.notes}
           onChange={handleChange}
-          rows="3"
-          className="w-full rounded-lg border border-slate-300 p-3"
+          rows={3}
+          className={fieldClass}
           placeholder="Add your approach or observations..."
         />
       </div>
 
       {/* Actions */}
-      <div className="flex justify-end gap-3">
+      <div className="flex justify-end gap-3 border-t border-slate-700 pt-5">
         <button
           type="button"
           onClick={onCancel}
           disabled={submitting}
-          className="rounded-lg border border-slate-300 px-5 py-2 text-slate-700 disabled:opacity-50"
+          className="rounded-xl border border-slate-600 px-5 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800 disabled:opacity-50"
         >
           Cancel
         </button>
@@ -186,7 +177,7 @@ function ProblemForm({
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-lg bg-blue-600 px-5 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-fuchsia-900/20 transition hover:from-fuchsia-500 hover:to-purple-500 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting
             ? "Saving..."

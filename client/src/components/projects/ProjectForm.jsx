@@ -11,6 +11,11 @@ const initialFormData = {
   liveUrl: "",
 };
 
+const inputClass =
+  "w-full rounded-xl border border-slate-700 bg-[#0B1020] px-4 py-3 text-white placeholder:text-slate-500 outline-none transition focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20";
+
+const labelClass = "mb-2 block text-sm font-medium text-slate-300";
+
 function ProjectForm({
   onSubmit,
   onCancel,
@@ -85,12 +90,10 @@ function ProjectForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
       {/* Project Name */}
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Project Name
-        </label>
+        <label className={labelClass}>Project Name</label>
 
         <input
           type="text"
@@ -98,16 +101,14 @@ function ProjectForm({
           value={formData.name}
           onChange={handleChange}
           required
-          className="w-full rounded-lg border border-slate-300 p-3"
+          className={inputClass}
           placeholder="Enter project name"
         />
       </div>
 
       {/* Description */}
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Description
-        </label>
+        <label className={labelClass}>Description</label>
 
         <textarea
           name="description"
@@ -115,16 +116,14 @@ function ProjectForm({
           onChange={handleChange}
           required
           rows="3"
-          className="w-full rounded-lg border border-slate-300 p-3"
+          className={inputClass}
           placeholder="Describe your project"
         />
       </div>
 
       {/* Technologies */}
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Technologies
-        </label>
+        <label className={labelClass}>Technologies</label>
 
         <input
           type="text"
@@ -132,58 +131,53 @@ function ProjectForm({
           value={formData.technologies}
           onChange={handleChange}
           required
-          className="w-full rounded-lg border border-slate-300 p-3"
+          className={inputClass}
           placeholder="React, Node.js, MongoDB"
         />
 
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-slate-500">
           Separate technologies using commas.
         </p>
       </div>
 
-      {/* Category */}
-      <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Category
-        </label>
+      {/* Category and Status */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label className={labelClass}>Category</label>
 
-        <select
-          name="category"
-          value={formData.category}
-          onChange={handleChange}
-          className="w-full rounded-lg border border-slate-300 p-3"
-        >
-          <option value="Frontend">Frontend</option>
-          <option value="Backend">Backend</option>
-          <option value="Full Stack">Full Stack</option>
-          <option value="AI/ML">AI/ML</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
+          <select
+            name="category"
+            value={formData.category}
+            onChange={handleChange}
+            className={inputClass}
+          >
+            <option value="Frontend">Frontend</option>
+            <option value="Backend">Backend</option>
+            <option value="Full Stack">Full Stack</option>
+            <option value="AI/ML">AI/ML</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
 
-      {/* Status */}
-      <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Status
-        </label>
+        <div>
+          <label className={labelClass}>Status</label>
 
-        <select
-          name="status"
-          value={formData.status}
-          onChange={handleChange}
-          className="w-full rounded-lg border border-slate-300 p-3"
-        >
-          <option value="Planning">Planning</option>
-          <option value="In Progress">In Progress</option>
-          <option value="Completed">Completed</option>
-        </select>
+          <select
+            name="status"
+            value={formData.status}
+            onChange={handleChange}
+            className={inputClass}
+          >
+            <option value="Planning">Planning</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
       </div>
 
       {/* GitHub Repository */}
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Select GitHub Repository
-        </label>
+        <label className={labelClass}>Select GitHub Repository</label>
 
         <select
           value={formData.githubUrl}
@@ -193,7 +187,7 @@ function ProjectForm({
               githubUrl: event.target.value,
             }))
           }
-          className="w-full rounded-lg border border-slate-300 p-3"
+          className={inputClass}
         >
           <option value="">Select a repository</option>
 
@@ -205,14 +199,14 @@ function ProjectForm({
         </select>
 
         {githubLoading && (
-          <p className="mt-1 text-xs text-slate-500">Loading repositories...</p>
+          <p className="mt-2 text-xs text-slate-400">Loading repositories...</p>
         )}
 
         {githubError && (
-          <p className="mt-1 text-xs text-red-600">{githubError}</p>
+          <p className="mt-2 text-xs text-red-400">{githubError}</p>
         )}
 
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-3 text-xs text-slate-400">
           Or enter a GitHub URL manually:
         </p>
 
@@ -221,33 +215,32 @@ function ProjectForm({
           name="githubUrl"
           value={formData.githubUrl}
           onChange={handleChange}
-          className="mt-2 w-full rounded-lg border border-slate-300 p-3"
+          className={`${inputClass} mt-2`}
           placeholder="https://github.com/username/project"
         />
       </div>
 
       {/* Live URL */}
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          Live Demo URL
-        </label>
+        <label className={labelClass}>Live Demo URL</label>
 
         <input
           type="url"
           name="liveUrl"
           value={formData.liveUrl}
           onChange={handleChange}
-          className="w-full rounded-lg border border-slate-300 p-3"
+          className={inputClass}
           placeholder="https://your-project.com"
         />
       </div>
 
       {/* Actions */}
-      <div className="flex justify-end gap-3">
+      <div className="flex justify-end gap-3 border-t border-slate-700 pt-5">
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-lg border border-slate-300 px-5 py-2 text-slate-700"
+          disabled={submitting}
+          className="rounded-xl border border-slate-600 px-5 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800 disabled:opacity-50"
         >
           Cancel
         </button>
@@ -255,7 +248,7 @@ function ProjectForm({
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-lg bg-blue-600 px-5 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:from-fuchsia-500 hover:to-purple-500 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting
             ? "Saving..."
