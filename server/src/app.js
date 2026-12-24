@@ -9,8 +9,26 @@ const cookieParser = require("cookie-parser");
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./config/swagger");
 const adminRoutes = require("./routes/admin.routes");
+const mongoose = require("mongoose");
+const logger = require("./config/logger");
 
 const app = express();
+
+// Request logging middleware
+app.use((req, res, next) => {
+  const startTime = Date.now();
+
+  res.on("finish", () => {
+    logger.info("HTTP Request", {
+      method: req.method,
+      url: req.originalUrl,
+      statusCode: res.statusCode,
+      responseTime: `${Date.now() - startTime}ms`,
+    });
+  });
+
+  next();
+});
 
 // Middleware
 app.use(
@@ -38,11 +56,11 @@ app.use("/api/admin", adminRoutes);
  * /api/health:
  *   get:
  *     summary: Check API health status
- *     description: Verifies that the DevTrack API is running successfully.
+ *     description: Checks whether the DevTrack API and MongoDB database are running.
  *     tags: [Health]
  *     responses:
  *       200:
- *         description: API is running successfully
+ *         description: API and database are healthy
  *         content:
  *           application/json:
  *             schema:
@@ -54,13 +72,37 @@ app.use("/api/admin", adminRoutes);
  *                 message:
  *                   type: string
  *                   example: DevTrack API is running successfully!
+ *                 services:
+ *                   type: object
+ *                   properties:
+ *                     api:
+ *                       type: string
+ *                       example: running
+ *                     database:
+ *                       type: string
+ *                       example: connected
+ *                 timestamp:
+ *                   type: string
+ *                   format: date-time
+ *                   example: "2026-12-24T11:51:11.097Z"
+ *       503:
+ *         description: Database connection is unavailable
  */
 
 // Health check
 app.get("/api/health", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "DevTrack API is running successfully!",
+  const dbConnected = mongoose.connection.readyState === 1;
+
+  return res.status(dbConnected ? 200 : 503).json({
+    success: dbConnected,
+    message: dbConnected
+      ? "DevTrack API is running successfully!"
+      : "Database connection is unavailable",
+    services: {
+      api: "running",
+      database: dbConnected ? "connected" : "disconnected",
+    },
+    timestamp: new Date().toISOString(),
   });
 });
 

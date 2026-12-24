@@ -1,3 +1,5 @@
+const logger = require("./src/config/logger");
+
 require("dotenv").config();
 
 const app = require("./src/app");
@@ -10,10 +12,17 @@ const startServer = async () => {
     await connectDB();
 
     app.listen(PORT, () => {
-      console.log(`DevTrack server running on port ${PORT}`);
+      logger.info("DevTrack server started successfully", {
+        port: PORT,
+        environment: process.env.NODE_ENV || "development",
+      });
     });
   } catch (error) {
-    console.error("Server startup failed:", error.message);
+    logger.error("Server startup failed", {
+      message: error.message,
+      stack: error.stack,
+    });
+
     process.exit(1);
   }
 };
