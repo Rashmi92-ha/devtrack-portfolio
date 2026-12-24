@@ -11,6 +11,7 @@ import Settings from "./pages/Settings";
 import GitHub from "./pages/GitHub";
 import AdminRoute from "./routes/AdminRoute";
 import AdminDashboard from "./pages/AdminDashboard";
+import AdminUsers from "./pages/AdminUsers";
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
         <Route element={<AdminRoute />}>
           <Route element={<MainLayout />}>
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/users" element={<AdminUsers />} />
           </Route>
         </Route>
       </Routes>
