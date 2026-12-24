@@ -30,8 +30,10 @@ export const AuthProvider = ({ children }) => {
       const timer = setTimeout(async () => {
         try {
           const response = await authService.refresh();
-          const { accessToken: newAccessToken } = response.data.data;
+          const { user: refreshedUser, accessToken: newAccessToken } =
+            response.data.data;
 
+          setUser(refreshedUser);
           setAccessTokenState(newAccessToken);
           setApiAccessToken(newAccessToken);
         } catch (error) {
@@ -54,9 +56,10 @@ export const AuthProvider = ({ children }) => {
     const restoreSession = async () => {
       try {
         const response = await authService.refresh();
-        const { accessToken } = response.data.data;
+        const { user, accessToken } = response.data.data;
 
         if (isMounted) {
+          setUser(user);
           setAccessTokenState(accessToken);
           setApiAccessToken(accessToken);
         }

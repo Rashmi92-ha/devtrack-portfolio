@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -11,6 +11,7 @@ import {
   Code2,
   Menu,
   X,
+  ShieldCheck,
 } from "lucide-react";
 
 import useAuth from "../context/useAuth";
@@ -25,7 +26,7 @@ const menuItems = [
 ];
 
 function Sidebar() {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
@@ -49,25 +50,40 @@ function Sidebar() {
           const Icon = item.icon;
 
           return (
-            <NavLink
-              key={item.name}
-              to={item.path}
-              end={item.path === "/"}
-              onClick={closeMobileMenu}
-              className={({ isActive }) =>
-                `group flex items-center gap-3 rounded-xl px-4 py-3 transition-all duration-300 ${
-                  isActive
-                    ? "bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-lg shadow-fuchsia-900/20"
-                    : "text-slate-400 hover:bg-slate-800/70 hover:text-cyan-300"
-                }`
-              }
-            >
-              <Icon
-                size={20}
-                className="shrink-0 transition-transform duration-300 group-hover:scale-110"
-              />
-              <span className="text-sm font-medium">{item.name}</span>
-            </NavLink>
+            <React.Fragment key={item.name}>
+              <NavLink
+                to={item.path}
+                end={item.path === "/"}
+                onClick={closeMobileMenu}
+                className={({ isActive }) =>
+                  `group flex items-center gap-3 rounded-xl px-4 py-3 transition-all duration-300 ${
+                    isActive
+                      ? "bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-lg shadow-fuchsia-900/20"
+                      : "text-slate-400 hover:bg-slate-800/70 hover:text-cyan-300"
+                  }`
+                }
+              >
+                <Icon size={20} className="shrink-0" />
+                <span className="text-sm font-medium">{item.name}</span>
+              </NavLink>
+
+              {item.path === "/" && user?.role === "admin" && (
+                <NavLink
+                  to="/admin"
+                  onClick={closeMobileMenu}
+                  className={({ isActive }) =>
+                    `group flex items-center gap-3 rounded-xl px-4 py-3 transition-all duration-300 ${
+                      isActive
+                        ? "bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-lg shadow-fuchsia-900/20"
+                        : "text-slate-400 hover:bg-slate-800/70 hover:text-cyan-300"
+                    }`
+                  }
+                >
+                  <ShieldCheck size={20} />
+                  <span className="text-sm font-medium">Admin Dashboard</span>
+                </NavLink>
+              )}
+            </React.Fragment>
           );
         })}
       </nav>
@@ -136,9 +152,8 @@ function Sidebar() {
 
       {/* Mobile Navigation Drawer */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-slate-800 bg-[#080D1D] p-5 text-white transition-transform duration-300 md:hidden ${
-          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-slate-800 bg-[#080D1D] p-5 text-white transition-transform duration-300 md:hidden
+           ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="mb-10 border-b border-slate-800 pb-7">
           <div className="flex items-center gap-2">
@@ -156,7 +171,7 @@ function Sidebar() {
       </aside>
 
       {/* Desktop Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-800 bg-[#080D1D] p-5 text-white md:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r border-slate-800 bg-[#080D1D] p-5 text-white md:flex">
         <div className="mb-10 border-b border-slate-800 pb-7">
           <div className="flex items-center gap-2">
             <Code2 size={29} className="text-cyan-400" />

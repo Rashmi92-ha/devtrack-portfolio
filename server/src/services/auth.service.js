@@ -97,6 +97,7 @@ const loginUser = async (email, password) => {
       id: user._id,
       name: user.name,
       email: user.email,
+      role: user.role || "user",
     },
     accessToken,
     refreshToken,
@@ -193,6 +194,12 @@ const refreshAccessToken = async (refreshToken) => {
   const newAccessToken = generateAccessToken(userId);
 
   return {
+    user: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role || "user",
+    },
     accessToken: newAccessToken,
     refreshToken: newRefreshToken,
   };
