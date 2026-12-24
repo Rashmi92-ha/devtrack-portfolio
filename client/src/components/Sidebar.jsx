@@ -12,6 +12,7 @@ import {
   Menu,
   X,
   ShieldCheck,
+  Users,
 } from "lucide-react";
 
 import useAuth from "../context/useAuth";
@@ -66,22 +67,39 @@ function Sidebar() {
                 <Icon size={20} className="shrink-0" />
                 <span className="text-sm font-medium">{item.name}</span>
               </NavLink>
-
               {item.path === "/" && user?.role === "admin" && (
-                <NavLink
-                  to="/admin"
-                  onClick={closeMobileMenu}
-                  className={({ isActive }) =>
-                    `group flex items-center gap-3 rounded-xl px-4 py-3 transition-all duration-300 ${
-                      isActive
-                        ? "bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-lg shadow-fuchsia-900/20"
-                        : "text-slate-400 hover:bg-slate-800/70 hover:text-cyan-300"
-                    }`
-                  }
-                >
-                  <ShieldCheck size={20} />
-                  <span className="text-sm font-medium">Admin Dashboard</span>
-                </NavLink>
+                <>
+                  <NavLink
+                    to="/admin"
+                    end
+                    onClick={closeMobileMenu}
+                    className={({ isActive }) =>
+                      `group flex items-center gap-3 rounded-xl px-4 py-3 transition-all duration-300 ${
+                        isActive
+                          ? "bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-lg shadow-fuchsia-900/20"
+                          : "text-slate-400 hover:bg-slate-800/70 hover:text-cyan-300"
+                      }`
+                    }
+                  >
+                    <ShieldCheck size={20} />
+                    <span className="text-sm font-medium">Admin Dashboard</span>
+                  </NavLink>
+
+                  <NavLink
+                    to="/admin/users"
+                    onClick={closeMobileMenu}
+                    className={({ isActive }) =>
+                      `group flex items-center gap-3 rounded-xl px-4 py-3 transition-all duration-300 ${
+                        isActive
+                          ? "bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-lg shadow-fuchsia-900/20"
+                          : "text-slate-400 hover:bg-slate-800/70 hover:text-cyan-300"
+                      }`
+                    }
+                  >
+                    <Users size={20} />
+                    <span className="text-sm font-medium">User Management</span>
+                  </NavLink>
+                </>
               )}
             </React.Fragment>
           );

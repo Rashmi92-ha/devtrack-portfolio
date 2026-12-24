@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const Problem = require("../models/Problem");
 const Project = require("../models/Project");
+const mongoose = require("mongoose");
 
 const getAdminStats = async () => {
   const totalUsers = await User.countDocuments();
@@ -109,7 +110,6 @@ const getAdminStats = async () => {
       },
     },
   ]);
-
   return {
     totalUsers,
     totalProblems,
@@ -122,6 +122,76 @@ const getAdminStats = async () => {
   };
 };
 
+const getAllUsers = async (search = "") => {
+  const query = search
+    ? {
+        $or: [
+          { name: { $regex: search, $options: "i" } },
+          { email: { $regex: search, $options: "i" } },
+        ],
+      }
+    : {};
+
+  return await User.find(query)
+    .select("name email role createdAt")
+    .sort({ createdAt: -1 });
+};
+
+const updateUserRole = async (userId, role, adminId) => {
+  // Validate user ID
+  if (!mongoose.Types.ObjectId.isValid(userId)) {
+    const error = new Error("Invalid user ID");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  // Validate role
+  if (!["user", "admin"].includes(role)) {
+    const error = new Error("Invalid role");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  // Prevent admins from changing their own role
+  if (userId === adminId) {
+    const error = new Error("You cannot change your own role");
+    error.statusCode = 403;
+    throw error;
+  }
+
+  const user = await User.findById(userId);
+
+  if (!user) {
+    const error = new Error("User not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  // Prevent demoting the last admin
+  if (user.role === "admin" && role === "user") {
+    const adminCount = await User.countDocuments({ role: "admin" });
+
+    if (adminCount <= 1) {
+      const error = new Error("Cannot demote the last admin");
+      error.statusCode = 400;
+      throw error;
+    }
+  }
+
+  user.role = role;
+  await user.save();
+
+  return {
+    _id: user._id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    createdAt: user.createdAt,
+  };
+};
+
 module.exports = {
   getAdminStats,
+  getAllUsers,
+  updateUserRole,
 };

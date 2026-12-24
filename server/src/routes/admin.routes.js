@@ -114,4 +114,78 @@ const { protect, authorizeAdmin } = require("../middleware/auth.middleware");
 // Get admin analytics
 router.get("/stats", protect, authorizeAdmin, adminController.getAdminStats);
 
+// Get all users
+router.get("/users", protect, authorizeAdmin, adminController.getAllUsers);
+
+/**
+ * @swagger
+ * /api/admin/users:
+ *   get:
+ *     summary: Get all users
+ *     description: Retrieves all registered users. Supports searching by name or email.
+ *     tags: [Admin]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: search
+ *         schema:
+ *           type: string
+ *         description: Search users by name or email
+ *     responses:
+ *       200:
+ *         description: Users fetched successfully
+ *       401:
+ *         description: Authentication required or invalid token
+ *       403:
+ *         description: Admin privileges required
+ *
+ * /api/admin/users/{id}/role:
+ *   patch:
+ *     summary: Update user role
+ *     description: Promotes or demotes a user. Admins cannot change their own role or demote the last admin.
+ *     tags: [Admin]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: User ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - role
+ *             properties:
+ *               role:
+ *                 type: string
+ *                 enum: [user, admin]
+ *                 example: admin
+ *     responses:
+ *       200:
+ *         description: User role updated successfully
+ *       400:
+ *         description: Invalid user ID, role, or last admin demotion
+ *       401:
+ *         description: Authentication required or invalid token
+ *       403:
+ *         description: Admin privileges required or self-role change attempted
+ *       404:
+ *         description: User not found
+ */
+
+// Update user role
+router.patch(
+  "/users/:id/role",
+  protect,
+  authorizeAdmin,
+  adminController.updateUserRole,
+);
+
 module.exports = router;
