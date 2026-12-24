@@ -1,5 +1,13 @@
+const logger = require("../config/logger");
+
 const errorHandler = (err, req, res, next) => {
-  console.error(err.stack);
+  logger.error("API Error", {
+    method: req.method,
+    url: req.originalUrl,
+    message: err.message,
+    stack: err.stack,
+    statusCode: err.statusCode || 500,
+  });
 
   // Mongoose validation errors
   if (err.name === "ValidationError") {
