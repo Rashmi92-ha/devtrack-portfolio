@@ -183,6 +183,20 @@ Current test coverage includes:
 
 **Current result: 18 tests passing across 3 test suites.**
 
+## Demo Credentials
+
+You can explore DevTrack using the demo account.
+
+### Admin Account
+- Email: rashmi.dev@example.com
+- Password: DevTrack@2026
+
+### User Account
+- Email: testdev@gmail.com
+- Password: Test@123
+
+Note: These are demo accounts intended only for exploring the application.
+
 ## Future Enhancements
 
 - Frontend automated testing.
