@@ -50,11 +50,15 @@ const register = async (req, res, next) => {
     });
 
     return sendSuccessResponse(res, {
-      statusCode: 200,
-      message: "Access token refreshed successfully",
+      statusCode: 201,
+      message: "Registration successful",
       data: {
-        user: result.user,
-        accessToken: result.accessToken,
+        user: {
+          id: user._id,
+          name: user.name,
+          email: user.email,
+          role: user.role || "user",
+        },
       },
     });
   } catch (error) {
