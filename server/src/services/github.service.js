@@ -1,5 +1,6 @@
 const GITHUB_API_URL = process.env.GITHUB_API_URL;
 const GITHUB_USERNAME = process.env.GITHUB_USERNAME;
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 
 const fetchGitHubProfile = async () => {
   if (!GITHUB_API_URL || !GITHUB_USERNAME) {
@@ -9,6 +10,9 @@ const fetchGitHubProfile = async () => {
   const response = await fetch(`${GITHUB_API_URL}/users/${GITHUB_USERNAME}`, {
     headers: {
       Accept: "application/vnd.github+json",
+      ...(GITHUB_TOKEN && {
+        Authorization: `Bearer ${GITHUB_TOKEN}`,
+      }),
     },
   });
 
@@ -40,6 +44,9 @@ const fetchGitHubActivity = async () => {
     {
       headers: {
         Accept: "application/vnd.github+json",
+        ...(GITHUB_TOKEN && {
+          Authorization: `Bearer ${GITHUB_TOKEN}`,
+        }),
       },
     },
   );
