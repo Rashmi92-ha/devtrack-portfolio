@@ -11,6 +11,8 @@ const swaggerSpec = require("./config/swagger");
 const adminRoutes = require("./routes/admin.routes");
 const mongoose = require("mongoose");
 const logger = require("./config/logger");
+const codingActivityRoutes = require("./routes/codingActivity.routes");
+const contactRoutes = require("./routes/contact.routes");
 
 const app = express();
 
@@ -48,6 +50,8 @@ app.use("/api/problems", problemRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/coding-activity", codingActivityRoutes);
+app.use("/api/contact", contactRoutes);
 
 // Health check
 

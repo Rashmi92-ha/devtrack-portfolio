@@ -5,7 +5,10 @@ import MainLayout from "./layouts/MainLayout";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import AdminRoute from "./routes/AdminRoute";
 
-// Lazy-loaded pages
+// Public portfolio
+const PublicPortfolio = lazy(() => import("./pages/PublicPortfolio"));
+
+// Existing pages
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
@@ -20,16 +23,21 @@ const AdminUsers = lazy(() => import("./pages/AdminUsers"));
 function App() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<div className="p-6 text-center">Loading...</div>}>
+      <Suspense
+        fallback={<div className="p-6 text-center text-white">Loading...</div>}
+      >
         <Routes>
-          {/* Public routes */}
+          {/* Public portfolio */}
+          <Route path="/" element={<PublicPortfolio />} />
+
+          {/* Existing authentication */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
-          {/* Protected routes */}
+          {/* Existing protected application */}
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
-              <Route path="/" element={<Dashboard />} />
+              <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/coding-tracker" element={<CodingTracker />} />
               <Route path="/portfolio" element={<Portfolio />} />
@@ -38,7 +46,7 @@ function App() {
             </Route>
           </Route>
 
-          {/* Admin routes */}
+          {/* Existing admin routes */}
           <Route element={<AdminRoute />}>
             <Route element={<MainLayout />}>
               <Route path="/admin" element={<AdminDashboard />} />

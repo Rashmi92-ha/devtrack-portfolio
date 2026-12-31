@@ -119,3 +119,7 @@ a {
 .sidebar-scroll::-webkit-scrollbar-thumb:hover {
   background: #a855f7;
 }
+
+html {
+  scroll-behavior: smooth;
+}
