@@ -35,41 +35,76 @@ const fetchGitHubProfile = async () => {
 };
 
 const fetchGitHubActivity = async () => {
-  if (!GITHUB_API_URL || !GITHUB_USERNAME) {
-    throw new Error("GitHub configuration is missing");
+  if (!GITHUB_USERNAME || !GITHUB_TOKEN) {
+    throw new Error("GitHub username or token is missing");
   }
 
-  const response = await fetch(
-    `${GITHUB_API_URL}/users/${GITHUB_USERNAME}/events/public?per_page=100`,
-    {
-      headers: {
-        Accept: "application/vnd.github+json",
-        ...(GITHUB_TOKEN && {
-          Authorization: `Bearer ${GITHUB_TOKEN}`,
-        }),
-      },
+  const today = new Date();
+  const from = new Date(today);
+  from.setFullYear(today.getFullYear() - 1);
+
+  const query = `
+    query ($username: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $username) {
+        contributionsCollection(from: $from, to: $to) {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${GITHUB_TOKEN}`,
+      "Content-Type": "application/json",
     },
-  );
+    body: JSON.stringify({
+      query,
+      variables: {
+        username: GITHUB_USERNAME,
+        from: from.toISOString(),
+        to: today.toISOString(),
+      },
+    }),
+  });
 
   if (!response.ok) {
-    throw new Error(`GitHub activity request failed: ${response.status}`);
+    throw new Error(`GitHub GraphQL request failed: ${response.status}`);
   }
 
-  const events = await response.json();
+  const result = await response.json();
+
+  if (result.errors?.length) {
+    throw new Error(result.errors[0].message);
+  }
+
+  const calendar =
+    result.data?.user?.contributionsCollection?.contributionCalendar;
+
+  if (!calendar) {
+    throw new Error("GitHub contribution calendar was not returned");
+  }
 
   const dailyActivity = {};
 
-  events.forEach((event) => {
-    if (event.type !== "PushEvent") return;
-
-    const date = event.created_at.split("T")[0];
-
-    dailyActivity[date] = (dailyActivity[date] || 0) + 1;
+  calendar.weeks.forEach((week) => {
+    week.contributionDays.forEach((day) => {
+      dailyActivity[day.date] = day.contributionCount;
+    });
   });
 
   return {
-    totalPushEvents: events.filter((event) => event.type === "PushEvent")
-      .length,
+    totalContributions: calendar.totalContributions,
+    totalPushEvents: calendar.totalContributions,
     dailyActivity,
   };
 };
