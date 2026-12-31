@@ -39,8 +39,8 @@ function PublicPortfolio() {
     codingActivity?.leetcode?.calendar?.submissionCalendar || {},
   ).reduce((total, count) => total + count, 0);
 
-  const totalGitHubPushEvents =
-    codingActivity?.github?.activity?.totalPushEvents || 0;
+  const totalGitHubContributions =
+    codingActivity?.github?.activity?.totalContributions || 0;
 
   const leetCodeActiveDays =
     codingActivity?.leetcode?.calendar?.totalActiveDays || 0;
@@ -775,9 +775,9 @@ function PublicPortfolio() {
               </div>
 
               <div className="rounded-2xl border border-slate-700 bg-slate-800/30 p-6">
-                <p className="text-sm text-slate-400">GitHub Push Events</p>
+                <p className="text-sm text-slate-400">GitHub Contributions</p>
                 <h3 className="mt-3 text-3xl font-bold text-purple-400">
-                  {totalGitHubPushEvents}
+                  {totalGitHubContributions}
                 </h3>
               </div>
 
@@ -793,7 +793,7 @@ function PublicPortfolio() {
                 Coding Contributions
               </h3>
               <p className="mt-2 text-sm text-slate-400">
-                Daily LeetCode submissions and recent GitHub public push events.
+                Daily LeetCode submissions and GitHub contributions.
               </p>
             </div>
 
@@ -839,7 +839,7 @@ function PublicPortfolio() {
 
                   <Bar
                     dataKey="githubPushEvents"
-                    name="GitHub Push Events"
+                    name="GitHub Contributions"
                     fill="#A78BFA"
                     radius={[4, 4, 0, 0]}
                   />
