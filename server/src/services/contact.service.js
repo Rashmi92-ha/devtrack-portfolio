@@ -1,24 +1,18 @@
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const sendContactEmail = async ({ name, email, subject, message }) => {
   if (
-    !process.env.EMAIL_USER ||
-    !process.env.EMAIL_PASS ||
+    !process.env.RESEND_API_KEY ||
+    !process.env.EMAIL_FROM ||
     !process.env.CONTACT_RECEIVER
   ) {
     throw new Error("Email configuration is missing");
   }
 
-  const mailOptions = {
-    from: `"DevTrack Portfolio" <${process.env.EMAIL_USER}>`,
+  const { data, error } = await resend.emails.send({
+    from: process.env.EMAIL_FROM,
     to: process.env.CONTACT_RECEIVER,
     replyTo: email,
     subject: `Portfolio Contact: ${subject}`,
@@ -30,9 +24,13 @@ Subject: ${subject}
 Message:
 ${message}
     `,
-  };
+  });
 
-  return transporter.sendMail(mailOptions);
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data;
 };
 
 module.exports = {
