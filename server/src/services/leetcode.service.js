@@ -69,10 +69,13 @@ const fetchLeetCodeStats = async () => {
   };
 };
 
-const fetchLeetCodeCalendar = async (year = new Date().getFullYear()) => {
+const fetchLeetCodeCalendar = async () => {
   if (!LEETCODE_API_URL || !LEETCODE_USERNAME) {
     throw new Error("LeetCode configuration is missing");
   }
+
+  const currentYear = new Date().getFullYear();
+  const years = [currentYear - 1, currentYear];
 
   const query = `
     query userProfileCalendar($username: String!, $year: Int) {
@@ -86,42 +89,59 @@ const fetchLeetCodeCalendar = async (year = new Date().getFullYear()) => {
     }
   `;
 
-  const response = await fetch(LEETCODE_API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "User-Agent": "DevTrack Portfolio",
-      Referer: `https://leetcode.com/u/${LEETCODE_USERNAME}/`,
-    },
-    body: JSON.stringify({
-      query,
-      variables: {
-        username: LEETCODE_USERNAME,
-        year,
+  const submissionCalendar = {};
+  let currentStreak = 0;
+
+  for (const year of years) {
+    const response = await fetch(LEETCODE_API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "User-Agent": "DevTrack Portfolio",
+        Referer: `https://leetcode.com/u/${LEETCODE_USERNAME}/`,
       },
-    }),
-  });
+      body: JSON.stringify({
+        query,
+        variables: {
+          username: LEETCODE_USERNAME,
+          year,
+        },
+      }),
+    });
 
-  if (!response.ok) {
-    throw new Error(`LeetCode calendar request failed: ${response.status}`);
+    if (!response.ok) {
+      throw new Error(`LeetCode calendar request failed: ${response.status}`);
+    }
+
+    const result = await response.json();
+
+    if (result.errors?.length) {
+      throw new Error(result.errors[0].message);
+    }
+
+    const calendar = result.data?.matchedUser?.userCalendar;
+
+    if (!calendar) {
+      throw new Error(`LeetCode calendar not available for ${year}`);
+    }
+
+    const yearlyCalendar = JSON.parse(calendar.submissionCalendar || "{}");
+
+    Object.assign(submissionCalendar, yearlyCalendar);
+
+    if (year === currentYear) {
+      currentStreak = calendar.streak;
+    }
   }
 
-  const result = await response.json();
-
-  if (result.errors?.length) {
-    throw new Error(result.errors[0].message);
-  }
-
-  const calendar = result.data?.matchedUser?.userCalendar;
-
-  if (!calendar) {
-    throw new Error("LeetCode calendar not available");
-  }
+  const totalActiveDays = Object.values(submissionCalendar).filter(
+    (count) => count > 0,
+  ).length;
 
   return {
-    streak: calendar.streak,
-    totalActiveDays: calendar.totalActiveDays,
-    submissionCalendar: JSON.parse(calendar.submissionCalendar || "{}"),
+    streak: currentStreak,
+    totalActiveDays,
+    submissionCalendar,
   };
 };
 
