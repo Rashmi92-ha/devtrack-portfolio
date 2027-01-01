@@ -8,7 +8,12 @@ export const getCombinedCodingActivity = (codingActivity) => {
     codingActivity.leetcode?.calendar?.submissionCalendar || {};
 
   Object.entries(leetcodeCalendar).forEach(([timestamp, submissions]) => {
-    const date = new Date(Number(timestamp) * 1000).toISOString().split("T")[0];
+    const date = new Date(Number(timestamp) * 1000).toLocaleDateString(
+      "en-CA",
+      {
+        timeZone: "Asia/Kolkata",
+      },
+    );
 
     dailyActivity[date] = {
       date,
@@ -17,10 +22,10 @@ export const getCombinedCodingActivity = (codingActivity) => {
     };
   });
 
-  // GitHub recent public push events
+  // GitHub daily contributions
   const githubActivity = codingActivity.github?.activity?.dailyActivity || {};
 
-  Object.entries(githubActivity).forEach(([date, pushEvents]) => {
+  Object.entries(githubActivity).forEach(([date, contributions]) => {
     if (!dailyActivity[date]) {
       dailyActivity[date] = {
         date,
@@ -29,7 +34,7 @@ export const getCombinedCodingActivity = (codingActivity) => {
       };
     }
 
-    dailyActivity[date].githubPushEvents = pushEvents;
+    dailyActivity[date].githubPushEvents = contributions;
   });
 
   return Object.values(dailyActivity).sort((a, b) =>

@@ -333,7 +333,7 @@ function PublicPortfolio() {
               <div className="rounded-2xl border border-slate-700 bg-[#111827] p-6">
                 <h3 className="text-3xl font-bold text-cyan-400">Node.js</h3>
                 <p className="mt-3 font-medium text-white">
-                  Full-Stack Learning
+                  Full-Stack Development
                 </p>
                 <p className="mt-2 text-sm leading-6 text-slate-400">
                   Building backend APIs and working with databases.
@@ -466,7 +466,7 @@ function PublicPortfolio() {
                   "MongoDB",
                 ],
                 github: "https://github.com/Rashmi92-ha/devtrack-portfolio",
-                live: null,
+                live: "https://devtra.netlify.app/#projects",
               },
               {
                 name: "E-Commerce Application",
