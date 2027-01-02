@@ -1,19 +1,18 @@
 const { Resend } = require("resend");
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const sendContactEmail = async ({ name, email, subject, message }) => {
-  if (
-    !process.env.RESEND_API_KEY ||
-    !process.env.EMAIL_FROM ||
-    !process.env.CONTACT_RECEIVER
-  ) {
+  const { RESEND_API_KEY, EMAIL_FROM, CONTACT_RECEIVER } = process.env;
+
+  if (!RESEND_API_KEY || !EMAIL_FROM || !CONTACT_RECEIVER) {
     throw new Error("Email configuration is missing");
   }
 
+  // Initialize Resend only when sending an email
+  const resend = new Resend(RESEND_API_KEY);
+
   const { data, error } = await resend.emails.send({
-    from: process.env.EMAIL_FROM,
-    to: process.env.CONTACT_RECEIVER,
+    from: EMAIL_FROM,
+    to: CONTACT_RECEIVER,
     replyTo: email,
     subject: `Portfolio Contact: ${subject}`,
     text: `
